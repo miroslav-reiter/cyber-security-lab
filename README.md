@@ -1,6 +1,6 @@
 # 🛡️ Cyber Security Lab
 
-Praktické slovenské laboratórium obrany vo Windows 11 pre začiatočníkov. Na vlastnom počítači alebo v schválenom laboratóriu sa naučíte čítať lokálne sieťové údaje, overiť stav ochrany a oddeliť pozorovanie od domnienky. Postup nevyžaduje programovanie. Väčšinu úloh zvládnete bez inštalácie a bez zvýšenia oprávnení.
+Praktické laboratórium pre vzdelávanie sa v oblasti kybernetickej a informačnej bezpečnosti.
 
 **Autor:** RNDr. PhDr. Ing. Miroslav Reiter, PhD. et PhD., DSc, DBA  
 **Online kurz VITA:** [Kybernetická Bezpečnosť a Ochrana Dát I. Začiatočník](https://www.vita.sk/online-kurz-kyberneticka-bezpecnost-a-ochrana-dat-i-zaciatocnik/)
