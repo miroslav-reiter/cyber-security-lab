@@ -18,6 +18,7 @@ Praktické laboratórium pre vzdelávanie sa v oblasti kybernetickej a informač
 9. [Cvičenia a vzorové riešenia](#cvičenia-a-vzorové-riešenia)
 10. [Typické situácie a riešenia](#typické-situácie-a-riešenia)
 11. [Ďalšie kroky a oficiálne zdroje](#ďalšie-kroky-a-oficiálne-zdroje)
+12. [Odporúčaná literatúra a online zdroje](#odporúčaná-literatúra-a-online-zdroje)
 
 ## Čo si vyskúšate
 
@@ -26,7 +27,9 @@ Praktické laboratórium pre vzdelávanie sa v oblasti kybernetickej a informač
 - Pozriete si stav aktualizácií, firewallu, antivírusu, šifrovania a zálohy bez úprav nastavení.
 - Prečítate jeden riadok HTTP histórie a rozpoznáte, kedy AI doplnok nemá dostať žiadne dáta.
 
-## Základné pojmy kybernetickej bezpečnosti
+<a name="základné-pojmy-kybernetickej-bezpečnosti"></a>
+
+## 📚 Základné pojmy kybernetickej bezpečnosti
 
 ### Kybernetická bezpečnosť podľa EÚ
 
@@ -48,7 +51,9 @@ EÚ zdôrazňuje činnosti, NIST v tomto znení schopnosť. Tieto pohľady sa ne
 
 Uzamknutý papierový personálny spis je príklad ochrany informácií mimo počítačovej siete. Riadenie prístupu k digitálnemu spisu chráni informácie aj systém. Ochrana firemnej siete pred kybernetickou hrozbou preto môže zasahovať do oboch oblastí.
 
-## Príprava pracovného prostredia
+<a name="príprava-pracovného-prostredia"></a>
+
+## 🧰 Príprava pracovného prostredia
 
 **Potrebujete:** Windows 11 a bežný používateľský účet. Na prvé cvičenia netreba Git, ChatGPT, inštaláciu doplnku ani správcovský účet. Modelové výstupy môžete vyhodnotiť aj bez Windows; internet treba len na odkazy a voliteľnú ukážku HTTP.
 
@@ -59,7 +64,9 @@ Uzamknutý papierový personálny spis je príklad ochrany informácií mimo po�
 
 **Rozsah:** Iba bezpečné pozorovanie a interpretácia. Nezasahujte do aktívnych pripojení, firewallu, antivírusu, certifikátov, šifrovania ani zásad. Nepoužívajte cudzie systémy na skenovanie alebo testovanie. Živý HTTP príklad je voliteľný a obmedzený výlučne na nižšie uvedený verejný výučbový endpoint.
 
-## Klávesové skratky
+<a name="klávesové-skratky"></a>
+
+## ⌨️ Klávesové skratky
 
 | Skratka | Kde funguje | Kedy ju použiť v tomto laboratóriu |
 | --- | --- | --- |
@@ -75,15 +82,17 @@ Uzamknutý papierový personálny spis je príklad ochrany informácií mimo po�
 
 [Microsoft Support: klávesové skratky vo Windows](https://support.microsoft.com/en-gb/accessibility/windows/keyboard-shortcuts-in-windows) · [Microsoft Learn: predvolené skratky Windows Terminalu](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/actions) · [Paleta príkazov Terminalu](https://learn.microsoft.com/en-us/windows/terminal/command-palette). Skratky Terminalu sú predvolené. Vlastné nastavenia ich môžu meniť.
 
-## Diagnostické príkazy Microsoft Windows
+<a name="diagnostické-príkazy-microsoft-windows"></a>
 
-| Otázka | Príkaz | Čo dostanete |
-| --- | --- | --- |
-| Aký záznam má lokálny DNS klient v cache? | `ipconfig /displaydns` | Názvy, typy záznamov, hodnoty a TTL. |
-| Ktoré profily Wi-Fi má tento počítač uložené? | `netsh wlan show profiles` | Názvy profilov, nie heslá ani zoznam okolitých sietí. |
-| Ktorým známym IPv4 adresám zodpovedajú lokálne MAC adresy? | `arp -a` | Záznamy lokálnej ARP cache, nie inventár siete. |
-| Aké privilégiá má moja aktuálna relácia? | `whoami /priv` | Stav privilégií jej prístupového tokenu. |
-| Ktorý PID súvisí s lokálnym portom alebo spojením? | `netstat -ano` | Aktuálne adresy, porty, stavy TCP a PID. |
+## 🔎 Diagnostické príkazy Microsoft Windows
+
+| N | Otázka | Príkaz | Čo dostanete |
+| ---: | --- | --- | --- |
+| 1 | Aký záznam má lokálny DNS klient v cache? | `ipconfig /displaydns` | Názvy, typy záznamov, hodnoty a TTL. |
+| 2 | Ktoré profily Wi-Fi má tento počítač uložené? | `netsh wlan show profiles` | Názvy profilov, nie heslá ani zoznam okolitých sietí. |
+| 3 | Ktorým známym IPv4 adresám zodpovedajú lokálne MAC adresy? | `arp -a` | Záznamy lokálnej ARP cache, nie inventár siete. |
+| 4 | Aké privilégiá má moja aktuálna relácia? | `whoami /priv` | Stav privilégií jej prístupového tokenu. |
+| 5 | Ktorý PID súvisí s lokálnym portom alebo spojením? | `netstat -ano` | Aktuálne adresy, porty, stavy TCP a PID. |
 
 ### 1. DNS cache: `ipconfig /displaydns`
 
@@ -180,22 +189,22 @@ V rozhraní vidíte cestu **Doplnky → Zabezpečenie**. Prvý obrázok zachytá
 
 Prehľad vychádza z opisov vydavateľov a katalógu. Uvádza účel, nie potvrdenie bezpečnosti alebo dostupnosti. Jednotlivé doplnky sme v tomto laboratóriu nepripájali ani funkčne netestovali.
 
-| Doplnok | Účel podľa vydavateľa alebo katalógu | Hranica a bezpečné použitie |
-| --- | --- | --- |
-| [Codex Security](https://help.openai.com/en/articles/20001107-codex-security) | Nástroj OpenAI na bezpečnostnú kontrolu kódu a podporu opráv. | V tomto laboratóriu nepripájajte repozitár. Pri obrane vlastného projektu posudzujte odporúčanie ručne podľa schváleného rozsahu. |
-| [Daybreak](https://openai.com/daybreak/) | Iniciatíva OpenAI pre obranu softvéru, ktorá zahŕňa vyhľadávanie a opravu bezpečnostných nedostatkov. | Nesmie sa zamieňať s antivírusom pre Windows. V tomto laboratóriu ju uvádzame len na orientáciu, bez spúšťania kontrol. |
-| [Malwarebytes](https://help.malwarebytes.com/hc/en-us/articles/47976476399003-Using-Malwarebytes-in-ChatGPT) | Kontrola reputácie odkazov, domén alebo telefónnych čísel. | Výsledok nie je záruka bezpečnosti. Súkromný odkaz s jednorazovým kódom, osobné číslo ani prihlasovacie údaje do aplikácie nevkladajte. |
-| [PrivacyHawk](https://chatgpt.com/plugins/plugin_asdk_app_69ac8cc11bf48191816e305e37953f06) | Pomoc s ochranou osobných údajov a obmedzením ich šírenia. | Školenie nevyžaduje zadanie identity ani žiadosť o odstránenie údajov. Katalógová karta nepreukazuje, že sa údaje odstránili. |
-| [Bitdefender](https://chatgpt.com/plugins/plugin_asdk_app_6a9fda75d4188191a6e27100ffefd446) | Doplnok ponúka digitálne bezpečnostné pomôcky vrátane kontroly odkazov. | Nie je to kontrola obsahu počítača. Neposielajte interné adresy alebo súkromné odkazy a nevkladajte svoje heslá. |
-| [CertScore.ai Privacy Scanner](https://certscore.ai/faq) | Pozoruje súbory cookie, sledovacie prvky a správanie súhlasu na webe. | Výstup nie je certifikácia súladu s GDPR. V laboratóriu stačí prečítať model zistenia, bez spúšťania analýzy ľubovoľnej stránky. |
-| [Bastion](https://bastion.tech/blog/bastion-chatgpt-app-launch-security-compliance) | Pomoc so správou bezpečnosti a súladu cez platformu Bastion. | Bez prepojenia firemného účtu môžete porovnať fiktívny kontrolný zoznam. Výstup nástroja nenahrádza audit. |
-| [AJAXX Data Scrubber](https://chatgpt.com/plugins/plugin_asdk_app_698d2bdf0eb08191890a55606150ecc2) | Doplnok v ChatGPT poskytuje informácie o zverejnených osobných údajoch a sprostredkovateľoch dát. | Text na karte odkazuje na širšiu službu. Podľa katalógu doplnok v ChatGPT sám nespúšťa skeny, neukazuje osobné výsledky ani nevykonáva výmazy. |
-| [CookieYes](https://www.cookieyes.com/documentation/mcp-server/) | Správa nastavení a kontroly súhlasu so súbormi cookie pre účty CookieYes. | Má aj funkcie na zmeny nastavení. Na výučbu použite fiktívny príklad bez prepojenia účtu a bez úprav produkčnej lišty. |
-| [Orca Security](https://orca.security/resources/blog/connect-orcas-chatgpt-plugin-cloud-risk-context-in-chat-and-codex/) | Sprístupňuje kontext o cloudových rizikách z platformy Orca na obranné prioritizovanie. | V kurze neposkytujte cloudové kľúče ani nepripájajte produkciu. Ukážte označený fiktívny prehľad a návrhy nechajte posúdiť správcu. |
-| [Soluvery](https://chatgpt.com/plugins/plugin_asdk_app_69c6417ce320819192d4b9edf3daf4ce) | Kontroluje rozsah zdieľania súborov v Google Drive. | V kurze nepripájajte osobný či firemný Disk. Na ukážku stačí tabuľka fiktívnych súborov a typov ich zdieľania. |
-| [ToolCheck by M8ven](https://chatgpt.com/plugins/toolcheck-by-m8ven) | Poskytuje orientačné posúdenie dôveryhodnosti MCP nástroja. | Skóre nie je povolenie na pripojenie. Samostatne overte pôvod, rozsah prístupu a možné zápisy podľa interných pravidiel. |
-| [Ansvar Gateway](https://ansvar.eu/changelog?category=gateway) | Poskytuje podklady k právnym predpisom, bezpečnostným normám a súladu. | Citovaný dokument overte priamo u vydavateľa, vrátane verzie a účinnosti. Nejde o právne stanovisko. |
-| [Radar Lite](https://chatgpt.com/plugins/plugin_asdk_app_69d4ed7b2b1c8191a0ba97ee80d3b4db) | Nástroj Red Sift na posúdenie nastavení domény, napríklad e-mailovej autentifikácie a DNS. | Na úvod stačí fiktívny výstup. Nespúšťajte kontroly cudzích domén ani automatické zmeny konfigurácie. |
+| N | Doplnok | Účel podľa vydavateľa alebo katalógu | Hranica a bezpečné použitie |
+| ---: | --- | --- | --- |
+| 1 | [Codex Security](https://help.openai.com/en/articles/20001107-codex-security) | Nástroj OpenAI na bezpečnostnú kontrolu kódu a podporu opráv. | V tomto laboratóriu nepripájajte repozitár. Pri obrane vlastného projektu posudzujte odporúčanie ručne podľa schváleného rozsahu. |
+| 2 | [Daybreak](https://openai.com/daybreak/) | Iniciatíva OpenAI pre obranu softvéru, ktorá zahŕňa vyhľadávanie a opravu bezpečnostných nedostatkov. | Nesmie sa zamieňať s antivírusom pre Windows. V tomto laboratóriu ju uvádzame len na orientáciu, bez spúšťania kontrol. |
+| 3 | [Malwarebytes](https://help.malwarebytes.com/hc/en-us/articles/47976476399003-Using-Malwarebytes-in-ChatGPT) | Kontrola reputácie odkazov, domén alebo telefónnych čísel. | Výsledok nie je záruka bezpečnosti. Súkromný odkaz s jednorazovým kódom, osobné číslo ani prihlasovacie údaje do aplikácie nevkladajte. |
+| 4 | [PrivacyHawk](https://chatgpt.com/plugins/plugin_asdk_app_69ac8cc11bf48191816e305e37953f06) | Pomoc s ochranou osobných údajov a obmedzením ich šírenia. | Školenie nevyžaduje zadanie identity ani žiadosť o odstránenie údajov. Katalógová karta nepreukazuje, že sa údaje odstránili. |
+| 5 | [Bitdefender](https://chatgpt.com/plugins/plugin_asdk_app_6a9fda75d4188191a6e27100ffefd446) | Doplnok ponúka digitálne bezpečnostné pomôcky vrátane kontroly odkazov. | Nie je to kontrola obsahu počítača. Neposielajte interné adresy alebo súkromné odkazy a nevkladajte svoje heslá. |
+| 6 | [CertScore.ai Privacy Scanner](https://certscore.ai/faq) | Pozoruje súbory cookie, sledovacie prvky a správanie súhlasu na webe. | Výstup nie je certifikácia súladu s GDPR. V laboratóriu stačí prečítať model zistenia, bez spúšťania analýzy ľubovoľnej stránky. |
+| 7 | [Bastion](https://bastion.tech/blog/bastion-chatgpt-app-launch-security-compliance) | Pomoc so správou bezpečnosti a súladu cez platformu Bastion. | Bez prepojenia firemného účtu môžete porovnať fiktívny kontrolný zoznam. Výstup nástroja nenahrádza audit. |
+| 8 | [AJAXX Data Scrubber](https://chatgpt.com/plugins/plugin_asdk_app_698d2bdf0eb08191890a55606150ecc2) | Doplnok v ChatGPT poskytuje informácie o zverejnených osobných údajoch a sprostredkovateľoch dát. | Text na karte odkazuje na širšiu službu. Podľa katalógu doplnok v ChatGPT sám nespúšťa skeny, neukazuje osobné výsledky ani nevykonáva výmazy. |
+| 9 | [CookieYes](https://www.cookieyes.com/documentation/mcp-server/) | Správa nastavení a kontroly súhlasu so súbormi cookie pre účty CookieYes. | Má aj funkcie na zmeny nastavení. Na výučbu použite fiktívny príklad bez prepojenia účtu a bez úprav produkčnej lišty. |
+| 10 | [Orca Security](https://orca.security/resources/blog/connect-orcas-chatgpt-plugin-cloud-risk-context-in-chat-and-codex/) | Sprístupňuje kontext o cloudových rizikách z platformy Orca na obranné prioritizovanie. | V kurze neposkytujte cloudové kľúče ani nepripájajte produkciu. Ukážte označený fiktívny prehľad a návrhy nechajte posúdiť správcu. |
+| 11 | [Soluvery](https://chatgpt.com/plugins/plugin_asdk_app_69c6417ce320819192d4b9edf3daf4ce) | Kontroluje rozsah zdieľania súborov v Google Drive. | V kurze nepripájajte osobný či firemný Disk. Na ukážku stačí tabuľka fiktívnych súborov a typov ich zdieľania. |
+| 12 | [ToolCheck by M8ven](https://chatgpt.com/plugins/toolcheck-by-m8ven) | Poskytuje orientačné posúdenie dôveryhodnosti MCP nástroja. | Skóre nie je povolenie na pripojenie. Samostatne overte pôvod, rozsah prístupu a možné zápisy podľa interných pravidiel. |
+| 13 | [Ansvar Gateway](https://ansvar.eu/changelog?category=gateway) | Poskytuje podklady k právnym predpisom, bezpečnostným normám a súladu. | Citovaný dokument overte priamo u vydavateľa, vrátane verzie a účinnosti. Nejde o právne stanovisko. |
+| 14 | [Radar Lite](https://chatgpt.com/plugins/plugin_asdk_app_69d4ed7b2b1c8191a0ba97ee80d3b4db) | Nástroj Red Sift na posúdenie nastavení domény, napríklad e-mailovej autentifikácie a DNS. | Na úvod stačí fiktívny výstup. Nespúšťajte kontroly cudzích domén ani automatické zmeny konfigurácie. |
 
 ### Pred pripojením sa pýtajte na práva, nie na skóre
 
@@ -255,3 +264,19 @@ Nepripájajte ju. Úloha nepotrebuje zápis ani údaje z celého disku. Rozsah z
 | Bezpečné pozorovanie HTTP | [PortSwigger: inštalácia Burp Suite](https://portswigger.net/burp/documentation/desktop/getting-started/download-and-install) · [PortSwigger: HTTP history](https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history) · [Postman: Echo API](https://learning.postman.com/docs/reference/developer-resources/echo-api) |
 | Prístup aplikácií k údajom | [OpenAI: doplnky v ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt) · [OpenAI: správa oprávnení aplikácií](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt) |
 | Reakcia na incident | [SK-CERT: kedy kontaktovať národný tím](https://www.sk-cert.sk/sk/rady-a-navody/kedy-nas-kontaktovat/index.html) · [SK-CERT: nahlásenie incidentu](https://www.sk-cert.sk/sk/rady-a-navody/nahlasit-incident/index.html) · [NIST SP 800-61 Rev. 3: reakcia na incidenty](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
+
+## Odporúčaná literatúra a online zdroje
+
+### Knihy
+
+| Kniha | Kedy po nej siahnuť |
+| --- | --- |
+| Ross Anderson: [Security Engineering, 3. vydanie](https://www.cl.cam.ac.uk/archive/rja14/book.html) | Ak chcete pochopiť, prečo sa bezpečnosť začína návrhom systému a rozhodovaním o riziku. Na stránke autora sú aj kapitoly na čítanie. |
+| Pavel Yosifovich, Mark Russinovich, David Solomon a Alex Ionescu: [Windows Internals, Part 1, 7. vydanie](https://www.microsoftpressstore.com/store/windows-internals-part-1-system-architecture-processes-9780133986464) | Ak chcete ísť hlbšie do procesov, vlákien a správy pamäte. Vhodné ako referencia pri diagnostike Windows, nie ako povinné úvodné čítanie. |
+
+### Voľne dostupné materiály
+
+- [NIST SP 800-50 Rev. 1: Building a Cybersecurity and Privacy Learning Program](https://csrc.nist.gov/pubs/sp/800/50/r1/final) - návrh vzdelávania o kybernetickej bezpečnosti a súkromí v organizácii.
+- [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework) - mapa toho, ako riadiť riziká, chrániť systémy a reagovať na incidenty.
+- [Microsoft Learn: Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal/) - profily, karty a nastavenia terminálu k praktickým úlohám v tomto laboratóriu.
+- [SK-CERT: Kedy nás kontaktovať](https://www.sk-cert.sk/sk/rady-a-navody/kedy-nas-kontaktovat/index.html) - kedy podozrenie odovzdať národnému centru a kde hľadať ďalší postup.
