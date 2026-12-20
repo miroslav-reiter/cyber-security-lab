@@ -1,6 +1,6 @@
 # 🛡️ Cyber Security Lab
 
-Praktické laboratórium pre vzdelávanie sa v oblasti kybernetickej a informačnej bezpečnosti.
+Praktické laboratórium pre vzdelávanie sa v oblasti kybernetickej a informačnej bezpečnosti. Na modelových situáciách si precvičíte čítanie diagnostických výstupov, posúdenie oprávnení a zrozumiteľné hlásenie podozrivých zistení.
 
 **Autor:** RNDr. PhDr. Ing. Miroslav Reiter, PhD. et PhD., DSc, DBA  
 **Online kurz VITA:** [Kybernetická Bezpečnosť a Ochrana Dát I. Začiatočník](https://www.vita.sk/online-kurz-kyberneticka-bezpecnost-a-ochrana-dat-i-zaciatocnik/)
@@ -22,10 +22,16 @@ Praktické laboratórium pre vzdelávanie sa v oblasti kybernetickej a informač
 
 ## Čo si vyskúšate
 
-- Zistíte, ktorý príkaz zodpovedá otázke o DNS, Wi-Fi, lokálnej sieti, privilégiách alebo spojeniach.
-- Rozlíšite živý proces, položku automatického spúšťania a historickú udalosť.
-- Pozriete si stav aktualizácií, firewallu, antivírusu, šifrovania a zálohy bez úprav nastavení.
-- Prečítate jeden riadok HTTP histórie a rozpoznáte, kedy AI doplnok nemá dostať žiadne dáta.
+1. Rozlíšite dôvernosť, integritu a dostupnosť na troch modelových situáciách.
+2. Vyčítate typ a čas platnosti záznamu z lokálnej DNS cache.
+3. Rozlíšite uložený profil Wi-Fi od aktívneho pripojenia.
+4. Vysvetlíte, čo ukazuje ARP cache a prečo nejde o úplný zoznam zariadení.
+5. Prečítate stav privilégií vlastnej relácie bez zvyšovania oprávnení.
+6. Priradíte PID z diagnostického výpisu k procesu v rovnakom čase.
+7. Prečítate modelový denník prihlásení a oddelíte pozorovanie od domnienky.
+8. Rozlíšite metódu, hostiteľa, cestu a stav odpovede v ukážke HTTP.
+9. Posúdite, či bezpečnostný doplnok ChatGPT potrebuje požadovaný prístup.
+10. Napíšete stručné hlásenie podozrivej udalosti bez zverejnenia citlivých údajov.
 
 <a name="základné-pojmy-kybernetickej-bezpečnosti"></a>
 
@@ -177,7 +183,9 @@ netstat -ano
 
 Nezverejňujte hlavičky, cookies ani telo odpovede. Ak je výsledok iný, zaznamenajte skutočný stav; úspešná odpoveď sama nepotvrdzuje bezpečnosť. Pri probléme s certifikátom, nedostupnej službe alebo nejasnej konfigurácii použite tabuľku ako offline model. Výstrahu neobchádzajte.
 
-## ChatGPT a bezpečnostné doplnky
+<a name="chatgpt-a-bezpečnostné-doplnky"></a>
+
+## 🤖 ChatGPT a bezpečnostné doplnky
 
 V rozhraní vidíte cestu **Doplnky → Zabezpečenie**. Prvý obrázok zachytáva výber šiestich kariet, druhý širší zoznam so štrnástimi jedinečnými nástrojmi. Katalóg sa môže líšiť podľa účtu, verzie a nastavení pracovného priestoru. Snímky sú orezané tak, aby nezobrazovali účet.
 
@@ -214,7 +222,11 @@ Prehľad vychádza z opisov vydavateľov a katalógu. Uvádza účel, nie potvrd
 
 **Modelový pokyn bez doplnku:** „Pracuj iba s fiktívnymi údajmi. Používateľ dostal modelovú správu s odkazom helpdesk.example. Vysvetli, čo sa dá skontrolovať bez otvorenia odkazu, čo zatiaľ nevieme a kedy to odovzdať podpore. Nekontaktuj žiadnu službu a nič nepripájaj.“
 
-## Cvičenia a vzorové riešenia
+<a name="cvičenia-a-vzorové-riešenia"></a>
+
+## 🧪 Cvičenia a vzorové riešenia
+
+[10 praktických zadaní](cvicenia/zadania.md) · [Vzorové riešenia](cvicenia/vzorove-riesenia.md). Zadania sú postavené na fiktívnych výstupoch; nepotrebujete administrátorské práva ani prístup do produkcie.
 
 ### 1. Oddeľte pozorovanie od domnienky
 
@@ -265,18 +277,34 @@ Nepripájajte ju. Úloha nepotrebuje zápis ani údaje z celého disku. Rozsah z
 | Prístup aplikácií k údajom | [OpenAI: doplnky v ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt) · [OpenAI: správa oprávnení aplikácií](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt) |
 | Reakcia na incident | [SK-CERT: kedy kontaktovať národný tím](https://www.sk-cert.sk/sk/rady-a-navody/kedy-nas-kontaktovat/index.html) · [SK-CERT: nahlásenie incidentu](https://www.sk-cert.sk/sk/rady-a-navody/nahlasit-incident/index.html) · [NIST SP 800-61 Rev. 3: reakcia na incidenty](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
 
-## Odporúčaná literatúra a online zdroje
+<a name="odporúčaná-literatúra-a-online-zdroje"></a>
+
+## 📖 Odporúčaná literatúra a online zdroje
 
 ### Knihy
 
-| Kniha | Kedy po nej siahnuť |
-| --- | --- |
-| Ross Anderson: [Security Engineering, 3. vydanie](https://www.cl.cam.ac.uk/archive/rja14/book.html) | Ak chcete pochopiť, prečo sa bezpečnosť začína návrhom systému a rozhodovaním o riziku. Na stránke autora sú aj kapitoly na čítanie. |
-| Pavel Yosifovich, Mark Russinovich, David Solomon a Alex Ionescu: [Windows Internals, Part 1, 7. vydanie](https://www.microsoftpressstore.com/store/windows-internals-part-1-system-architecture-processes-9780133986464) | Ak chcete ísť hlbšie do procesov, vlákien a správy pamäte. Vhodné ako referencia pri diagnostike Windows, nie ako povinné úvodné čítanie. |
+1. Ross Anderson: [Security Engineering, 3. vydanie](https://www.cl.cam.ac.uk/archive/rja14/book.html) - návrh dôveryhodných systémov a rozhodovanie o riziku; kapitoly sú dostupné na autorovej stránke.
+2. William Stallings a Lawrie Brown: [Computer Security: Principles and Practice](https://www.pearson.com/en-us/subject-catalog/p/computer-security-principles-and-practice/P200000010333) - systematický prehľad princípov a ochranných opatrení.
+3. Adam Shostack: [Threat Modeling: Designing for Security](https://www.wiley.com/en-us/shop/general-introductory-computer-science/threat-modeling-designing-for-security-p-9781118809990) - identifikácia rizík pri návrhu systému.
+4. Lee Brotherston a Amanda Berlin: [Defensive Security Handbook, 2. vydanie](https://www.oreilly.com/library/view/defensive-security-handbook/9781098127237/) - praktické budovanie bezpečnostného programu a ochrana prevádzky.
+5. Richard Bejtlich: [The Practice of Network Security Monitoring](https://nostarch.com/NSM) - obranné monitorovanie siete a interpretácia pozorovaní.
+6. Chris Sanders: [Practical Packet Analysis, 3. vydanie](https://nostarch.com/packetanalysis3/) - referencia k čítaniu sieťovej prevádzky a diagnostike.
+7. Pavel Yosifovich, Mark Russinovich, David Solomon a Alex Ionescu: [Windows Internals, Part 1, 7. vydanie](https://www.microsoftpressstore.com/store/windows-internals-part-1-system-architecture-processes-9780133986464) - procesy, vlákna a správa pamäte vo Windows.
+8. John R. Vacca (editor): [Computer and Information Security Handbook, 3. vydanie](https://www.oreilly.com/library/view/computer-and-information/9780128039298/) - referenčné kapitoly o riadení bezpečnosti, ochrane informácií a prevádzkových postupoch.
 
 ### Voľne dostupné materiály
 
-- [NIST SP 800-50 Rev. 1: Building a Cybersecurity and Privacy Learning Program](https://csrc.nist.gov/pubs/sp/800/50/r1/final) - návrh vzdelávania o kybernetickej bezpečnosti a súkromí v organizácii.
-- [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework) - mapa toho, ako riadiť riziká, chrániť systémy a reagovať na incidenty.
-- [Microsoft Learn: Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal/) - profily, karty a nastavenia terminálu k praktickým úlohám v tomto laboratóriu.
-- [SK-CERT: Kedy nás kontaktovať](https://www.sk-cert.sk/sk/rady-a-navody/kedy-nas-kontaktovat/index.html) - kedy podozrenie odovzdať národnému centru a kde hľadať ďalší postup.
+1. [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework) - mapa riadenia rizík, ochrany, detekcie, reakcie a obnovy.
+2. [NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations](https://csrc.nist.gov/pubs/sp/800/61/r3/final) - príprava a reakcia na incidenty v organizácii.
+3. [NIST SP 800-50 Rev. 1: Building a Cybersecurity and Privacy Learning Program](https://csrc.nist.gov/pubs/sp/800/50/r1/final) - príprava a hodnotenie bezpečnostného vzdelávania.
+4. [NIST SP 800-63B-4: Authentication and Authenticator Management](https://csrc.nist.gov/pubs/sp/800/63/b/4/final) - autentifikácia a správa autentifikátorov.
+5. [CIS Critical Security Controls](https://www.cisecurity.org/controls) - prioritizované obranné opatrenia.
+6. [Microsoft Learn: Windows Security Baselines](https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines) - odporúčané bezpečnostné nastavenia Windows.
+7. [Microsoft Learn: Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal/) - profily, karty a nastavenia terminálu.
+8. [Microsoft Learn: Príkazy Windows](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands) - referenčný rozcestník k použitej diagnostike.
+9. [Microsoft Learn: Sysinternals](https://learn.microsoft.com/en-us/sysinternals/) - dokumentácia nástrojov na čítanie informácií o systéme a procesoch.
+10. [SK-CERT: Kedy nás kontaktovať](https://www.sk-cert.sk/sk/rady-a-navody/kedy-nas-kontaktovat/index.html) - kedy podozrenie odovzdať národnému tímu.
+11. [NIST Privacy Framework](https://www.nist.gov/privacy-framework) - rámec na riadenie rizík pre súkromie.
+12. [OpenAI: Správa oprávnení aplikácií v ChatGPT](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt) - kontrola rozsahu prístupu a spôsobu schvaľovania.
+
+**Odporúčaná cesta:** Najprv prejdite [praktické zadania](cvicenia/zadania.md), pri otázkach k diagnostike nahliadnite do dokumentácie Microsoft a pri hlásení udalostí porovnajte postup s odporúčaniami NIST a SK-CERT.
