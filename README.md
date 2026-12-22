@@ -15,10 +15,11 @@ Praktické laboratórium pre vzdelávanie sa v oblasti kybernetickej a informač
 6. [Obranné nástroje Windows](#obranné-nástroje-windows)
 7. [Burp Suite](#burp-suite)
 8. [ChatGPT a bezpečnostné doplnky](#chatgpt-a-bezpečnostné-doplnky)
-9. [Cvičenia a vzorové riešenia](#cvičenia-a-vzorové-riešenia)
-10. [Typické situácie a riešenia](#typické-situácie-a-riešenia)
-11. [Ďalšie kroky a oficiálne zdroje](#ďalšie-kroky-a-oficiálne-zdroje)
-12. [Odporúčaná literatúra a online zdroje](#odporúčaná-literatúra-a-online-zdroje)
+9. [Codex Security a Daybreak](#codex-security-a-daybreak)
+10. [Cvičenia a vzorové riešenia](#cvičenia-a-vzorové-riešenia)
+11. [Typické situácie a riešenia](#typické-situácie-a-riešenia)
+12. [Ďalšie kroky a oficiálne zdroje](#ďalšie-kroky-a-oficiálne-zdroje)
+13. [Odporúčaná literatúra a online zdroje](#odporúčaná-literatúra-a-online-zdroje)
 
 ## Čo si vyskúšate
 
@@ -289,6 +290,50 @@ Prehľad vychádza z opisov vydavateľov a katalógu. Uvádza účel, nie potvrd
 3. Výstup používajte ako podklad na kontrolu človekom, nie ako certifikát. Pri skutočnom schválenom pripojení si zaznamenajte vlastníka, účel, rozsah a spôsob odpojenia.
 
 **Modelový pokyn bez doplnku:** „Pracuj iba s fiktívnymi údajmi. Používateľ dostal modelovú správu s odkazom helpdesk.example. Vysvetli, čo sa dá skontrolovať bez otvorenia odkazu, čo zatiaľ nevieme a kedy to odovzdať podpore. Nekontaktuj žiadnu službu a nič nepripájaj.“
+
+## Codex Security a Daybreak
+
+**Codex Security** pomáha vývojárom a bezpečnostným tímom pri obrane vlastného softvéru. Analyzuje zdrojový kód, zostavuje model hrozieb pre daný projekt, hľadá možné bezpečnostné nedostatky a navrhuje opravy na ľudskú kontrolu. Model hrozieb je prehľad toho, čo v aplikácii chránime, pred čím a kde môže byť ochrana najslabšia.
+
+**Daybreak** je širšia iniciatíva OpenAI pre kybernetickú obranu. Jej súčasťou sú modely, nástroje a pracovné postupy na identifikáciu a opravu problémov v softvéri. **Daybreak Defense Factory** je doplnok na cloudové kontroly pripojených GitHub repozitárov pomocou Codex Security. Názvy označujú rozdielne úrovne, nie tri samostatné skenery.
+
+| Názov | Čo označuje | Kedy je užitočný |
+| --- | --- | --- |
+| **Codex Security** | Analýzu bezpečnosti kódu a návrhy opráv | Keď tím potrebuje preveriť možné riziko v repozitári a posúdiť návrh opravy |
+| **Daybreak** | Širšiu iniciatívu a prostredie pre kybernetickú obranu | Keď tím potrebuje spoločný prehľad nad kontrolami, zisteniami a opravami |
+| **Daybreak Defense Factory** | Doplnok pre cloudové kontroly pripojených repozitárov GitHub | Keď správca schválil konkrétny repozitár, účel a rozsah kontroly |
+
+Burp Suite a Codex Security sa dopĺňajú: Burp v ukážke zobrazuje komunikáciu s bežiacou aplikáciou. Codex Security hľadá problémy v jej zdrojovom kóde. Úspešná odpoveď HTTP ani prázdny zoznam zistení samy o sebe nepotvrdzujú bezpečnosť.
+
+### Codex Security v katalógu
+
+![Stránka Codex Security v katalógu doplnkov OpenAI Business](assets/codex-security-daybreak/codex-security.webp)
+
+*Katalógová karta predstavuje nástroj. Nedokazuje, že je doplnok nainštalovaný, že má prístup k repozitáru alebo že už prebehla kontrola.*
+
+### Čítanie obrazoviek Daybreaku
+
+![Daybreak Overview s navrhovanými opravami a prioritnými zisteniami](assets/codex-security-daybreak/daybreak-prehlad.webp)
+
+**Overview** zhrňuje prioritné zistenia a návrhy opráv. Je to rozcestník. Pred záverom, že je stav v poriadku, skontrolujte, či existuje dokončená kontrola a aký kód pokrývala.
+
+![Formulár New scan v Daybreaku bez zvoleného repozitára](assets/codex-security-daybreak/daybreak-nova-kontrola.webp)
+
+**New scan** ukazuje, aký repozitár, spôsob a rozsah by kontrola použila. Na snímke nie je vybraný cieľ ani spustená kontrola. V tomto laboratóriu nič nepripájame ani nespúšťame.
+
+![Daybreak Findings so zoznamom zistení a filtrami](assets/codex-security-daybreak/daybreak-zistenia.webp)
+
+**Findings** je zoznam zistení s filtrami. Nula pri filtri otvorených zistení môže znamenať, že žiadne nezodpovedá filtru alebo že kontrola ešte neprebehla. Zistenie najprv posúďte podľa dôkazov, dotknutej časti kódu a dopadu. Navrhovanú opravu skontrolujte v rozdiele kódu a otestujte pred zlúčením. Samotný návrh nemení zdrojový kód.
+
+![Daybreak s obrazovkou Request Red Team access](assets/codex-security-daybreak/daybreak-red-team.webp)
+
+**Request Red Team access** je obrazovka s možnosťou prejaviť záujem o oddelený prístup. Nedokazuje jeho udelenie ani spustenie bezpečnostného testu. V tejto ukážke o prístup nežiadame.
+
+### Krátke cvičenie bez pripojenia repozitára
+
+Z piatich snímok určite, na ktorej by ste hľadali stav kontrol, zoznam zistení a návrhy opráv. Vysvetlite, prečo prázdny zoznam neznamená čistý repozitár. Ak budete nástroj používať mimo tejto ukážky, najprv dohodnite vlastníka repozitára, rozsah, oprávnenia a zodpovednosť za posúdenie opráv. Používajte testovacie podklady bez tajomstiev a zákazníckych údajov.
+
+**Oficiálne zdroje:** [Codex Security](https://help.openai.com/en/articles/20001107-codex-security) · [OpenAI Daybreak](https://openai.com/daybreak/)
 
 <a name="cvičenia-a-vzorové-riešenia"></a>
 
