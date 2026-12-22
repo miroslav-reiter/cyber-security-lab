@@ -13,7 +13,7 @@ Praktické laboratórium pre vzdelávanie sa v oblasti kybernetickej a informač
 4. [Klávesové skratky](#klávesové-skratky)
 5. [Diagnostické príkazy Microsoft Windows](#diagnostické-príkazy-microsoft-windows)
 6. [Obranné nástroje Windows](#obranné-nástroje-windows)
-7. [Praktická ukážka HTTP histórie](#praktická-ukážka-http-histórie)
+7. [Burp Suite](#burp-suite)
 8. [ChatGPT a bezpečnostné doplnky](#chatgpt-a-bezpečnostné-doplnky)
 9. [Cvičenia a vzorové riešenia](#cvičenia-a-vzorové-riešenia)
 10. [Typické situácie a riešenia](#typické-situácie-a-riešenia)
@@ -169,7 +169,64 @@ netstat -ano
 - [Sysmon](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/how-to-enable-sysmon) použite iba v už pripravenom schválenom laboratóriu. V [denníku Sysmon](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events) si môžete prečítať udalosť vytvorenia procesu, ak ju konfigurácia zaznamenala. Vstavaná a samostatná verzia sa nekombinujú. Chýbajúci záznam neznamená, že sa udalosť nestala.
 - [Burp Suite Community Edition](https://portswigger.net/burp/communitydownload) je voliteľný. Na schválený laboratórny počítač použite iba [oficiálny inštalátor PortSwigger](https://portswigger.net/burp/downloads) pre správnu architektúru Windows. Pre samotné čítanie modelu ho nepotrebujete.
 
-## Praktická ukážka HTTP histórie
+## Burp Suite
+
+**Burp Suite** je sada nástrojov od PortSwigger na kontrolu bezpečnosti webových aplikácií a API. Na začiatok stačí rozumieť jednej veci: Burp Proxy funguje ako sprostredkovateľ medzi vstavaným prehliadačom a webom. Vďaka tomu môžete v kontrolovanom prostredí vidieť, čo prehliadač požiadal a ako server odpovedal. Nie je to antivírus ani náhrada za automatické potvrdenie, že aplikácia je bezpečná.
+
+Na snímkach je **Burp Suite Community Edition 2026.12.4**. Rozloženie a dostupnosť funkcií sa môžu líšiť podľa zostavy a licencie.
+
+![Úvodná obrazovka Burp Suite Community Edition s kartami a bočnou navigáciou](assets/burp-suite/uvod-community.webp)
+
+*Úvodná obrazovka Community Edition. Viditeľná karta nástroja ešte nemusí znamenať, že je dostupný v tejto edícii.*
+
+### Orientácia v rozhraní
+
+| Časť rozhrania | Čo v nej uvidíte |
+| --- | --- |
+| **Proxy > Intercept** | Ovládanie pozastavovania správ a tlačidlo **Open Browser** na otvorenie vstavaného prehliadača. Pri tejto ukážke nechajte **Intercept off**. |
+| **Proxy > HTTP history** | Chronologický zoznam požiadaviek a odpovedí. Užitočné stĺpce sú metóda, hostiteľ, cesta a stavový kód. História funguje aj pri vypnutom pozastavovaní. |
+| **Target > Site map** | Podľa hostiteľov a ciest usporiadaný pohľad na zaznamenanú komunikáciu. Na rozdiel od histórie odpovedá najmä na otázku „Kam prehliadač komunikoval?“. Neznamená úplný inventár aplikácie. |
+| **Request, Response a Inspector** | Požiadavka klienta, odpoveď servera a štruktúrovaný pohľad na údaje vybranej správy. Ide o záznam komunikácie, nie o potvrdený nález. |
+| **Comparer a Decoder** | Pomôcky na porovnanie alebo čítanie reprezentácie údajov. Kódovanie, napríklad URL encoding, nie je šifrovanie. |
+| **Repeater, Intruder a Scanner** | Rozlišujte manuálnu prácu s jednotlivou správou, opakované požiadavky a automatické testovanie. Nie sú potrebné na čítanie histórie a v tomto cvičení ich nespúšťame. |
+
+![Mapa webu v Burp Suite so stĺpcami a panelmi Request, Response a Inspector](assets/burp-suite/mapa-webu-anonymizovana.webp)
+
+*Site map z pôvodnej snímky. Zachytené identifikátory a hodnoty relácie sú zakryté; viditeľné zostalo rozloženie rozhrania. Nie je to výstup cvičenia s Postman Echo.*
+
+![Nastavenia zobrazenia v Burp Suite: vzhľad, mierka a karty nástrojov](assets/burp-suite/nastavenia-zobrazenia.webp)
+
+*Settings > User interface > Display slúži na vzhľad, mierku a rozloženie kariet. Nemení rozsah práce s webovou komunikáciou.*
+
+### Community Edition, Professional a DAST
+
+| Edícia alebo produkt | Pre koho a na čo | Rozdiel pre toto laboratórium |
+| --- | --- | --- |
+| **Burp Suite Community Edition** | Bezplatná desktopová edícia. Poskytuje základné manuálne nástroje vrátane Proxy, histórie a mapy webu. | Stačí na celé cvičenie. Nezahŕňa automatický Burp Scanner ani oficiálny Burp MCP pre Professional. |
+| **Burp Suite Professional** | Platená desktopová edícia pre špecialistov. Rozširuje manuálny postup napríklad o automatizovaný Scanner, projektové súbory a rozšírené možnosti nástrojov. | Na úvodnú ukážku ju nepotrebujete. Obsahuje aj prístup k Burp AT a oficiálnemu Burp MCP podľa aktuálnej dostupnosti a podmienok účtu. |
+| **Burp Suite DAST** | Samostatný firemný produkt pre dynamické testovanie bežiacich webov a API, s centrálnym dohľadom, opakovanými kontrolami a prepojením s CI/CD. | Nie je to desktopová edícia Community ani Professional. Dostupnosť firemných AI funkcií závisí od nasadenia a konfigurácie. |
+
+**Praktická voľba:** Začnite s Community Edition, ak sa učíte čítať HTTP. Professional má zmysel pri pravidelnej práci špecialistu. DAST je určený pre tímy, ktoré spravujú kontroly viacerých aplikácií a sledujú výsledky v čase.
+
+### Burp AT, Burp MCP a AI v DAST
+
+- **Burp AT v Professional** je integrovaný AI agent, nie ďalšia desktopová edícia. Pracuje s kontextom projektu. Jeho výstup má skontrolovať človek; tvrdenie modelu nie je dôkaz ani povolenie na ďalšiu akciu. PortSwigger uvádza desktopový Burp AT ako verejnú beta verziu.
+- **Burp MCP v Professional** je rozhranie pre externého AI klienta, nie agent sám. Rozdiel je v tom, kto poskytuje a riadi AI klienta a ako sa spracúvajú poskytnuté údaje. V tomto laboratóriu klienta nepripájame.
+- **AI v DAST** patrí do firemnej platformy. PortSwigger rozlišuje AI asistenciu v pracovných postupoch a agentné funkcie dostupné vo vybraných nasadeniach. Nezamieňajte ich s dostupnosťou v Community Edition.
+
+Na výučbu používajte iba testovacie podklady bez zákazníckych údajov, cookies, tokenov a interných identifikátorov. Pred povolením spracovania údajov v AI má organizácia určiť, čo možno zdieľať, s kým a za akých podmienok. Nástroje s automatickými akciami v tomto cvičení nezapíname.
+
+### Prvé otvorenie vo Windows
+
+Použite [oficiálne stiahnutie Community Edition](https://portswigger.net/burp/communitydownload), vytvorte dočasný projekt a otvorte vstavaný Burp Browser. Ak zobrazí Windows otázku na prístup z verejných a súkromných sietí, pre túto ukážku nepridávajte výnimku na prichádzajúce spojenia. Na firemnom zariadení postupujte podľa pravidiel správcu. Kvôli ukážke nevypínajte firewall a nemeňte systémový proxy server ani dôveru certifikátov.
+
+![Upozornenie Windows Firewall pri prvom spustení Burp Browser](assets/burp-suite/windows-firewall.webp)
+
+*Výzva Windows Firewall nie je dôkazom útoku ani pokynom povoliť aplikáciu na verejnej sieti.*
+
+<a name="praktická-ukážka-http-histórie"></a>
+
+### Praktická ukážka HTTP histórie
 
 [Postman Echo](https://learning.postman.com/docs/reference/developer-resources/echo-api) je verejná výučbová služba. Ukážka neposiela parametre, prihlásenie, tokeny ani osobné údaje.
 
@@ -182,6 +239,17 @@ netstat -ano
 | GET | `postman-echo.com` | `/get` | `200 OK` |
 
 Nezverejňujte hlavičky, cookies ani telo odpovede. Ak je výsledok iný, zaznamenajte skutočný stav; úspešná odpoveď sama nepotvrdzuje bezpečnosť. Pri probléme s certifikátom, nedostupnej službe alebo nejasnej konfigurácii použite tabuľku ako offline model. Výstrahu neobchádzajte.
+
+**Krátka kontrola:** Pri riadku z histórie vysvetlite, ktorá strana poslala `GET`, ktorá vrátila `200 OK` a čo by ste vynechali zo snímky určenej na zdieľanie. **Vzorová odpoveď:** `GET` poslal prehliadač, stav vrátil server. Na zdieľanie stačia metóda, hostiteľ, cesta a stav, bez hodnôt hlavičiek, cookies a tiel správ.
+
+### Oficiálne zdroje k Burp Suite
+
+- [PortSwigger: Burp Suite Community Edition](https://portswigger.net/burp/communitydownload)
+- [PortSwigger: funkcie Burp Suite Professional](https://portswigger.net/burp/pro/features)
+- [PortSwigger: Burp Suite DAST a Professional](https://portswigger.net/burp/dast/resources/dast-vs-professional)
+- [PortSwigger: prehľad AI funkcií](https://portswigger.net/burp/documentation/ai-features)
+- [PortSwigger: Burp AT v desktopovej edícii](https://portswigger.net/burp/documentation/desktop/burp-at)
+- [PortSwigger: spracovanie dát pri AI funkciách](https://portswigger.net/burp/documentation/ai-features/trust)
 
 <a name="chatgpt-a-bezpečnostné-doplnky"></a>
 
