@@ -353,7 +353,7 @@ Skydive nie je antivírus, skener zraniteľností ani náhrada bezpečnostného 
 | 🔍 Burp Suite | Pozorovanie a oprávnené testovanie webovej komunikácie | Prečítanie modelovej HTTP požiadavky |
 | 🛠️ Codex Security | Obranná analýza kódu a návrhy nápravy | Posúdenie zistenia v schválenom repozitári |
 
-📘 Samostatný podrobný návod: [ChatGPT Skydive - Praktické používanie a nastavenia](https://github.com/miroslav-reiter/chatgpt-lab/blob/main/ChatGPT_Skydive.md). Nasledujúce snímky nastavení pochádzajú z tohto verejného výučbového materiálu a sú prepojené s jeho konkrétnou verziou.
+📘 Samostatný podrobný návod: [ChatGPT Skydive - Praktické používanie, nastavenia a bezpečnosť](ChatGPT_Skydive.md). Pôvodný návod a snímky nastavení pochádzajú z verejného [ChatGPT Lab](https://github.com/miroslav-reiter/chatgpt-lab/blob/main/ChatGPT_Skydive.md).
 
 ### 🇸🇰 Dostupnosť Skydive na Slovensku a vo Windowse
 
